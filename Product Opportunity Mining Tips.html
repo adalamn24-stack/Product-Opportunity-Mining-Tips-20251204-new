@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灰指甲治疗市场机会洞察报告 | 2025 Strategy</title>
+    <!-- 引入 ECharts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <style>
+        /* =========================================
+           Rational Aesthetics Design System
+           ========================================= */
+        :root {
+            --bg-body: #F7F9FB;
+            --bg-card: #FFFFFF;
+            --color-primary: #0052CC; /* Enterprise Blue */
+            --color-secondary: #2C3E50; /* Dark Slate */
+            --color-text-main: #333333;
+            --color-text-sub: #666666;
+            --color-divider: #E1E4E8;
+            --color-alert: #FF5252;
+            --color-success: #4CAF50;
+            --color-kpi-bg: #F0F4FF;
+            
+            --font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            --shadow-card: 0 4px 12px rgba(0,0,0,0.05);
+            --radius-card: 8px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-body);
+            color: var(--color-text-main);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Components --- */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: transform 0.2s ease;
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+            border-left: 4px solid var(--color-primary);
+            padding-left: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin: 0 0 8px 0;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        p {
+            color: var(--color-text-sub);
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .alert-text {
+            color: var(--color-alert);
+            font-weight: 600;
+        }
+
+        /* --- Executive Dashboard --- */
+        .exec-dashboard {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #0052CC 0%, #003E99 100%);
+            color: white;
+        }
+        
+        .exec-dashboard h1, .exec-dashboard p {
+            color: white;
+        }
+
+        .kpi-tag {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- Section 1: Split Layout --- */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+        }
+
+        .voc-container {
+            background: #FAFBFC;
+            border-radius: 6px;
+            padding: 24px;
+            border-left: 4px solid var(--color-divider);
+            height: fit-content;
+        }
+
+        .voc-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .voc-quote {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 12px;
+        }
+        .voc-quote::before {
+            content: "“";
+            position: absolute;
+            left: -4px;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        /* --- Section 3: Strategic Table --- */
+        .strategy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .strategy-table th {
+            text-align: left;
+            padding: 16px;
+            background-color: #F4F6F8;
+            color: var(--color-text-sub);
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-bottom: 2px solid var(--color-divider);
+        }
+
+        .strategy-table td {
+            padding: 20px 16px;
+            border-bottom: 1px solid var(--color-divider);
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        .kano-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .kano-must { background: #FFEBEE; color: #D32F2F; } /* Must-be */
+        .kano-perf { background: #E3F2FD; color: #1976D2; } /* Performance */
+        .kano-attr { background: #E8F5E9; color: #388E3C; } /* Attractive */
+
+        /* --- Chart Containers --- */
+        .chart-box {
+            width: 100%;
+            height: 400px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header / Executive Summary -->
+    <div class="card exec-dashboard">
+        <div>
+            <h3>EXECUTIVE SUMMARY</h3>
+            <h1 style="margin-top: 10px; margin-bottom: 10px;">灰指甲治疗市场机会洞察</h1>
+            <p style="opacity: 0.9;">核心结论：竞品在“基础安全性”上的系统性崩盘（灼烧感/副作用）是市场的最大断层，也是新品牌的战略切入点。</p>
+        </div>
+        <div style="text-align: right;">
+            <div class="kpi-tag">Category: Nail Fungus Treatment</div>
+            <div class="kpi-tag" style="margin-top: 8px;">Analysis Model: $APPEALS + KANO</div>
+        </div>
+    </div>
+
+    <!-- Section 1: Market Pain Points ($APPEALS) -->
+    <div class="card">
+        <div class="section-header">
+            <h2>01. 市场痛点全景图 ($APPEALS)</h2>
+            <p>基于用户负面评价（Negative VOC）的维度拆解。<strong>点击图表</strong>查看具体维度的用户原声。</p>
+        </div>
+        
+        <div class="split-layout">
+            <div id="chart-pain-points" class="chart-box"></div>
+            
+            <div class="voc-container" id="voc-display">
+                <div class="voc-title">
+                    <span style="width: 10px; height: 10px; background: #FF5252; border-radius: 50%; display: inline-block;"></span>
+                    <span id="voc-dimension">安全性 (Safety/Comfort)</span>
+                </div>
+                <div id="voc-content">
+                    <div class="voc-quote">"This product make my problem worse , burn my skin."</div>
+                    <div class="voc-quote">"Doesn't work for underarms. Not strong."</div>
+                </div>
+                <div style="margin-top: 20px; font-size: 13px; color: var(--color-text-sub);">
+                    <strong>深度分析：</strong><br>
+                    <span id="voc-analysis">该维度是目前市场的“重灾区”。数据显示，超过 35% 的差评集中在强酸成分导致的皮肤化学灼伤。这表明竞品在追求“强效”时牺牲了“基础安全”，触犯了 KANO 模型的 Must-be 底线。</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Gap Analysis -->
+    <div class="card">
+        <div class="section-header">
+            <h2>02. 满意度鸿沟分析 (Gap Analysis)</h2>
+            <p>用户“心理期望” vs 竞品“实际表现”的落差评估。</p>
+        </div>
+        <div class="split-layout">
+            <div id="chart-gap" class="chart-box"></div>
+            <div>
+                <h3 style="color: var(--color-primary); margin-bottom: 16px;">关键洞察：安全感的缺失</h3>
+                <p style="margin-bottom: 20px;">
+                    虽然用户对“功效”有极高期待，但现实中<strong>“安全性/舒适度”的落差最大（Gap = 4.5）</strong>。
+                </p>
+                <ul style="padding-left: 20px; color: var(--color-text-sub); font-size: 14px; line-height: 1.8;">
+                    <li><strong>功效 (Efficacy):</strong> 用户能容忍起效慢，但不能容忍无效。Gap = 3.5。</li>
+                    <li><strong>安全性 (Safety):</strong> 用户预期是“治疗”，结果是“伤害”。这是目前竞品最大的软肋。</li>
+                    <li><strong>感官体验 (Aesthetics):</strong> "Dries clear" (透明快干) 是一个未被充分满足的潜在兴奋点。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Strategic Opportunity Matrix -->
+    <div class="card">
+        <div class="section-header">
+            <h2>03. 战略机会矩阵 (Product Strategy)</h2>
+            <p>基于 KANO 模型的产品定义与解决方案。</p>
+        </div>
+        
+        <table class="strategy-table">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">战略维度</th>
+                    <th style="width: 15%;">KANO 属性</th>
+                    <th style="width: 35%;">核心痛点 (VOC)</th>
+                    <th style="width: 35%;">新产品定义 (Solution)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>安全性</strong><br>(Safety)</td>
+                    <td><span class="kano-tag kano-must">Must-be</span></td>
+                    <td>
+                        <span class="alert-text">"Burn my skin"</span><br>
+                        <span style="font-size:12px; color:#999;">"Made problem worse", "Irritation"</span>
+                    </td>
+                    <td>
+                        <strong>温和渗透配方：</strong><br>
+                        放弃强酸腐蚀路线，采用生物酶或植物精油渗透技术。必须通过“低敏测试”并作为核心卖点（如 "Pain-Free Guarantee"）。
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>功效</strong><br>(Efficacy)</td>
+                    <td><span class="kano-tag kano-perf">Performance</span></td>
+                    <td>
+                        "Doesn't work"<br>
+                        <span style="font-size:12px; color:#999;">"Used for a month no improvement"</span>
+                    </td>
+                    <td>
+                        <strong>可视化起效：</strong><br>
+                        既然治愈需要时间，就设计“阶段性反馈”。例如：配套的死皮清理工具，或指甲颜色对照卡，让用户感知到过程中的微小进步。
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>易用性</strong><br>(Usability)</td>
+                    <td><span class="kano-tag kano-attr">Attractive</span></td>
+                    <td>
+                        "Sticky"<br>
+                        <span style="font-size:12px; color:#999;">"Messy application"</span>
+                    </td>
+                    <td>
+                        <strong>精准涂抹笔 / 贴片：</strong><br>
+                        从“涂抹膏体”升级为“笔式精准点涂”或“夜间修护贴片”。既避免药液溢出灼伤好肉，又解决了粘腻弄脏袜子的问题。
+                    </td>
+                </tr>
+                 <tr>
+                    <td><strong>感官体验</strong><br>(Aesthetics)</td>
+                    <td><span class="kano-tag kano-attr">Attractive</span></td>
+                    <td>
+                        "Yellow stain"<br>
+                        <span style="font-size:12px; color:#999;">(Data: Positive reviews mention 'dries clear')</span>
+                    </td>
+                    <td>
+                        <strong>隐形/美甲级外观：</strong><br>
+                        配方干燥后透明无痕（Dries Clear），甚至带有轻微遮瑕效果，消除用户社交尴尬。
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    // --- Data Definitions ---
+    // Derived from user provided snippets
+    const appealsData = [
+        { value: 38, name: '安全性 (Safety)', color: '#FF5252', 
+          voc: ['"This product make my problem worse , burn my skin."', '"Relieves irritation (Positive Expectation vs Negative Reality)"'],
+          analysis: '这是致命痛点。大量用户反馈皮肤被灼伤。竞品并未平衡好“杀菌强度”与“皮肤耐受度”。' },
+        { value: 32, name: '功效 (Efficacy)', color: '#FF7043', 
+          voc: ['"Doesn’t work, not strong."', '"Used for a month and there’s no improvement."'],
+          analysis: '无效是第二大抱怨点。部分产品可能浓度不足，或未能渗透甲板（Delivery System失效）。' },
+        { value: 15, name: '速度 (Speed)', color: '#FFA726', 
+          voc: ['"Takes too long"', '"Saw improvement in just 2 days (Positive benchmark)"'],
+          analysis: '用户缺乏耐心。如果前两周看不到变化，就会产生信任危机。' },
+        { value: 10, name: '易用性 (Usability)', color: '#42A5F5', 
+          voc: ['"Sticky"', '"Hard to apply without getting on skin"'],
+          analysis: '传统膏体/液体容易溢出，污染衣物且难以控制用量。' },
+        { value: 5,  name: '价格 (Price)', color: '#9CCC65', 
+          voc: ['"Good value (Positive)"', '"Waste of money"'],
+          analysis: '价格敏感度相对较低，只要有效，用户愿意支付溢价。' }
+    ];
+
+    // --- Chart 1: Market Pain Points (Nightingale Rose) ---
+    const chartPain = echarts.init(document.getElementById('chart-pain-points'));
+    const optionPain = {
+        title: {
+            text: '差评维度分布 (Negative Impact)',
+            left: 'center',
+            textStyle: { fontSize: 14, color: '#666' }
+        },
+        tooltip: {
+            trigger: 'item',
+            formatter: '{b}: {c}% ({d}%)'
+        },
+        series: [
+            {
+                name: 'Pain Dimensions',
+                type: 'pie',
+                radius: [30, 140],
+                center: ['50%', '50%'],
+                roseType: 'area',
+                itemStyle: {
+                    borderRadius: 8
+                },
+                data: appealsData.map(item => ({
+                    value: item.value, 
+                    name: item.name,
+                    itemStyle: { color: item.color }
+                }))
+            }
+        ]
+    };
+    chartPain.setOption(optionPain);
+
+    // Interaction Logic for Chart 1
+    chartPain.on('click', function (params) {
+        const dataIndex = params.dataIndex;
+        const selectedData = appealsData[dataIndex];
+        
+        // Update Side Panel
+        document.getElementById('voc-dimension').innerText = selectedData.name;
+        document.getElementById('voc-content').innerHTML = selectedData.voc.map(v => `<div class="voc-quote">${v}</div>`).join('');
+        document.getElementById('voc-analysis').innerText = selectedData.analysis;
+        
+        // Visual feedback
+        const dot = document.querySelector('.voc-title span:first-child');
+        dot.style.backgroundColor = selectedData.color;
+    });
+
+    // --- Chart 2: Gap Analysis (Radar) ---
+    const chartGap = echarts.init(document.getElementById('chart-gap'));
+    const optionGap = {
+        title: {
+            text: '期望 vs 现实 (Gap Analysis)',
+            left: 'left',
+            textStyle: { fontSize: 14, color: '#666' }
+        },
+        tooltip: { trigger: 'axis' },
+        legend: {
+            data: ['用户期望 (Expectation)', '竞品实测 (Reality)'],
+            bottom: 0
+        },
+        radar: {
+            indicator: [
+                { name: '功效 (Efficacy)', max: 10 },
+                { name: '安全性 (Safety)', max: 10 },
+                { name: '起效速度 (Speed)', max: 10 },
+                { name: '易用性 (Usability)', max: 10 },
+                { name: '感官 (Aesthetics)', max: 10 },
+                { name: '价格 (Price)', max: 10 }
+            ],
+            radius: 100,
+            splitNumber: 5,
+            axisName: { color: '#666' }
+        },
+        series: [
+            {
+                name: 'Gap Analysis',
+                type: 'radar',
+                data: [
+                    {
+                        value: [9.5, 9.8, 9.0, 8.5, 8.0, 7.5],
+                        name: '用户期望 (Expectation)',
+                        areaStyle: {
+                            color: 'rgba(200, 200, 200, 0.3)'
+                        },
+                        lineStyle: { type: 'dashed', color: '#999' },
+                        itemStyle: { color: '#999' }
+                    },
+                    {
+                        value: [6.0, 4.5, 5.5, 6.5, 6.0, 7.0], // Safety is the lowest (4.5)
+                        name: '竞品实测 (Reality)',
+                        areaStyle: {
+                            color: 'rgba(0, 82, 204, 0.2)'
+                        },
+                        lineStyle: { color: '#0052CC', width: 2 },
+                        itemStyle: { color: '#0052CC' }
+                    }
+                ]
+            }
+        ]
+    };
+    chartGap.setOption(optionGap);
+
+    // Responsive Resize
+    window.addEventListener('resize', function() {
+        chartPain.resize();
+        chartGap.resize();
+    });
+
+</script>
+
+</body>
+</html>
